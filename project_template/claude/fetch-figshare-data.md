@@ -74,9 +74,13 @@ Don't try to scrape the link page, and don't use the `figshare.com/ndownloader/.
 
 ## Published items
 
-Once an item is published, the DOI resolves to a public page and no link is needed.
-The article JSON (`https://api.figshare.com/v2/articles/<item id>`) should then list `files` with `name`, `size`, `computed_md5` and `download_url`.
-This is not yet checked on one of these items (all were embargoed on 2026-12-21): look at the real JSON first, and build the rules from it.
+A published item (reviewed, with a DOI) can still have its files under embargo.
+Its DOI then resolves to a page without files, and the article JSON (`https://api.figshare.com/v2/articles/<item id>`) has `is_embargoed: true`, an `embargo_type` of `file`, and an empty `files` list.
+In that state the private link and the id tables stay necessary.
+Checked on 2026-12-22 for the six items of the LMO collection: all were published and all had `files` empty.
+
+Once `is_embargoed` is `false`, `files` should list `name`, `size`, `computed_md5` and `download_url` for each file.
+This has not been seen on one of these items: look at the real JSON first, and build the rules from it.
 Replace the `$(FETCH)` calls with a `curl -L` of the `download_url` plus an md5 check, drop `FIGSHARE_DIR`, and say in `docs/` which DOI the data comes from.
 This step is the one that makes the project reproducible for anyone, so do it before the repository is made public.
 If an item is still embargoed when the project goes public, the Makefile must not contain the private link.
