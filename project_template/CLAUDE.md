@@ -111,6 +111,15 @@ The student can also ask for the check at any time.
 On a student's own branch (see "Working on your own branch"), skip this check and don't edit this file.
 The supervisor runs it on the default branch (`main` or `master`), and the changes arrive with the merge from it.
 
+Some projects keep their instructions in `AGENTS.md`, with a `CLAUDE.md` that only imports it (`@AGENTS.md`).
+That happens when a project was set up by hand or moved into a new layout.
+In such a project, "this file" below means `AGENTS.md`: the marker is its last line, and `tail -1 AGENTS.md` reads it.
+Compare it with the template section by section, not with a line diff, because a condensed file differs in wording nearly everywhere.
+Look for what the template has and `AGENTS.md` lacks (for instance a rule added since the marker date), and add it in the wording of `AGENTS.md`.
+Don't add the setup trigger ("If the project structure below doesn't exist yet") back: a project that has this layout and history is not to be scaffolded again.
+Never replace `AGENTS.md` with the template's copy.
+If the file the marker sits in also names a copy of the template in a subfolder (a project moved into a subfolder can keep one there), sync that copy as well, as in the steps below.
+
 On a no, set the marker to today's date, so you don't ask again for 30 days.
 On a yes:
 
@@ -189,7 +198,7 @@ Rules on the student's branch:
   Write the message as one or two sentences saying what was done and why, because the supervisor reads them.
   Push the branch after committing, and before a meeting with the supervisor.
   Ask once per session for permission to commit and push to the branch; a yes covers the rest of that session.
-- Don't edit this file, and skip the template check in "Keeping this file up to date".
+- Don't edit this file (or `AGENTS.md`, if the project's instructions are there), and skip the template check in "Keeping this file up to date".
   The supervisor does that on the default branch, and the changes arrive with the merge below.
   Notes specific to the student's work go in `NOTES.md`.
 
