@@ -17,6 +17,24 @@ The references are listed under "Reading to suggest" at the end.
 - Check the unit of replication (see "Valid tests" in `CLAUDE.md`; Hurlbert 1984).
 - Report an effect size with every test: R² for PERMANOVA, coefficients with confidence intervals for models.
 
+## Choosing a method
+
+Keep one way of looking at the data through a project, so that the reader does not have to ask how each test and plot was computed.
+
+- Use one data representation (counts, TPM, relative abundance), one transformation and one distance for each question.
+  State them once in Materials and Methods, and use them for the tests and the plots alike.
+  A second representation needs a reason, which goes in the log under `Method`.
+- Prefer the simplest method that answers the question.
+  For a student new to statistics, and for few, unbalanced or dependent samples, that usually means permutation or rank-based methods: PERMANOVA with `betadisper()` and restricted permutations, rank correlations, permutation tests within blocks.
+- The question decides, not the family of methods.
+  A distance-based test answers questions about whole communities.
+  Questions about one taxon or gene, or about a covariate, need a model of that variable (a linear model or GLM, with a random effect or a block for dependent samples).
+  Don't force such a question into PERMANOVA, and don't reach for a model when the question is about the community.
+- Move to a model-based method when the question needs it, and say so: log it as a deliberate change of method with the reason, not as a better p-value.
+- Mixed models need enough levels to estimate a random effect.
+  With fewer than about six dates, sites or mesocosms, use the grouping as a fixed effect or restrict the permutations instead.
+  Fit one model family per question, and report the simpler test next to the model if the two disagree.
+
 ## Compositional data
 
 Sequencing gives relative abundances.
