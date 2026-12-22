@@ -32,6 +32,10 @@ Most files are named or contain `__PLACEHOLDER__`-style tokens (e.g. `__TITLE__`
     `setup_project.sh`, for pipeline output whose version/flags didn't already produce
     Parquet — see `project_template/CLAUDE.md`'s "Fetching pipeline output into `data/`".
     Keeps `sample` as text when the file has that column.
+  - `figshare_fetch.sh` — downloads one file of an embargoed SciLifeLab Data Repository item through
+    its private link and checks the md5 (args: item, file name, output). Not part of the default
+    scaffold; copied into a project's `scripts/` when `project_template/claude/fetch-figshare-data.md`
+    is followed.
   - `sanity_check_core.R` — shared `rank_stats()`/`top_taxa()`/`assign_palette()`/
     `taxonomy_barplot_data()` functions (they accept a lazy `duckplyr` table and `collect()`
     only the small aggregated result) for the NMDS + taxonomy composition "sanity check"

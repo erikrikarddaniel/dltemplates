@@ -299,6 +299,7 @@ Don't read a guide before the task calls for it.
 | Task | Guide (under `<tmpdir>/project_template/claude/`) |
 |---|---|
 | Get pipeline output (`ampliseq`, `metatdenovo`, `magmap`) into `data/`, wire `data/Makefile`, build Parquet | `fetch-pipeline-output.md` |
+| Get data from the SciLifeLab Data Repository (Figshare) into `data/`: a DOI, or a private link `https://figshare.com/s/...` for an embargoed item | `fetch-figshare-data.md` |
 | A "sanity check": NMDS plus a stacked phylum barplot as `sanity_check.qmd` | `sanity-check.md` |
 | Choose or check a statistical method: PERMANOVA, differential abundance, correlations between taxa, richness comparisons, models | `statistical-validity.md` |
 | Create a GitHub remote, push, or fix `git push` authentication | `github-remote.md` |

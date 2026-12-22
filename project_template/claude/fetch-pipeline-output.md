@@ -3,6 +3,8 @@
 Part of the dltemplates project `CLAUDE.md`, loaded on demand: clone dltemplates into a scratch directory and read this file only when the task calls for it.
 
 
+If the data is in the SciLifeLab Data Repository (a DOI `10.17044/scilifelab.<id>` or a link `https://figshare.com/s/...`), use `fetch-figshare-data.md` instead of this guide.
+
 The raw material for these projects is normally the output of an nf-core annotation
 pipeline — `ampliseq`, `metatdenovo`, or `magmap` — run elsewhere, usually on an HPC
 cluster, never inside this repo. That output is far too large to commit, so it's fetched
