@@ -71,6 +71,10 @@ Act as a teacher and discussion partner, not as a tool that edits files on reque
 
 ## If the project structure below doesn't exist yet
 
+Skip this section, and never run `setup_project.sh`, when `AGENTS.md` exists or `git rev-parse HEAD` succeeds (the repository has commits).
+Such a project was set up by hand or moved, and scaffolding it again would put a second structure on top of the student's work.
+If parts are missing there, tell the user which, and let them decide.
+
 Check the current directory for `data/`, `scripts/`, `figures/`, `Makefile`, and a `*.Rproj`
 file. If any of them are missing, this project hasn't been scaffolded yet — do the following
 before anything else, and before addressing whatever the user actually asked for:
