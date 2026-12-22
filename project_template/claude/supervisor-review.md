@@ -32,6 +32,9 @@ The branch is `origin/<branch>`, and `<default>` is the default branch: `main` o
 5. Report to the supervisor in order of importance: must fix before merging, questions for the student, minor points.
    Keep what was checked by running apart from what was only read, and state what couldn't be checked.
    If the supervisor wants to send feedback to the student, draft it as a short text for them to send; don't contact the student yourself.
+   If the supervisor wants the feedback kept in the project, write it to `docs/feedback/<yyyy-mm-dd>_<student>.md` on `<default>`, addressed to the student and with one sentence per line.
+   Commit it, and push `<default>` only after confirming with the supervisor.
+   The student's session finds it when it merges `<default>` (see "Working on your own branch").
 6. Merge only when the supervisor says so, and not while must-fix points remain unless they say to anyway.
    Use `git merge --no-ff origin/<branch>`, with a message that names the student and what the merge brings.
    Resolve any conflict yourself and show the supervisor the resolution before committing.

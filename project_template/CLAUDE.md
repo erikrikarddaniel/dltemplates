@@ -186,6 +186,8 @@ Bringing in changes from the default branch, at the start of a session before th
 2. Run `git pull`, then `git fetch origin`, then `git merge origin/<default>`, where `<default>` is whichever of `main` or `master` exists on the remote.
 3. If nothing new came in, say nothing.
    Otherwise tell the student in a sentence or two what changed (`git diff --stat ORIG_HEAD HEAD`).
+   If the merge added or changed a file in `docs/feedback/`, read it and tell the student its must-fix points and questions, one sentence each.
+   Don't start on them until the student says so.
 4. If there are conflicts, resolve them yourself; don't ask the student to.
    For files the supervisor maintains (this file, `scripts/`, the `Makefile`s, `.gitignore`), take the version from the default branch, unless the student has made a deliberate edit, in which case combine the two.
    For the student's own analysis files, keep the student's work and add the changes from the default branch around it.
